@@ -1,0 +1,177 @@
+% Cambridge-style fast poster using tikzposter
+% Very lightweight and Overleaf-friendly. Use pdfLaTeX.
+\documentclass[25pt,a0paper,portrait]{tikzposter}
+
+% ---------- Minimal packages ----------
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}      % clean fonts, fast
+\usepackage{graphicx}
+\usepackage{multicol}
+\usepackage{booktabs}
+\usepackage{amsmath}
+\usepackage{microtype}    % small compile cost, helps layout
+
+% ---------- Colours (Cambridge-inspired) ----------
+\definecolor{cambridgeblue}{RGB}{0,51,102}   % deep blue
+\definecolor{cambridgeaccent}{RGB}{0,102,153} % accent
+
+% ---------- Poster settings ----------
+\usetheme{Basic}          % simple and fast
+\usecolorstyle[colorPalette=Custom]{Default} % allow custom colours
+% Header and block colours
+\colorlet{titlebg}{cambridgeblue}
+\colorlet{titlefg}{white}
+\colorlet{blocktitlebg}{cambridgeaccent!85}
+\colorlet{blockbodybg}{white}
+\colorlet{framecolor}{black!10}
+
+% Title style tuning
+\title{An AI-Driven Data Analysis of Covid Implications on Cancer Patients}
+\author{Abrar Shahrier Arnab \quad\(\cdot\)\quad Umma Souda Alfa \quad\(\cdot\)\quad S M Mahidur Rahman  \quad\(\cdot\)\ Yeasin Fiyaz }
+\institute{
+  \begin{center}
+    BRAC University \(\quad\cdot\quad\)
+  \end{center}
+}
+\setlength{\titleinnersep}{1cm}
+
+% Add a logo at top-left (upload cambridge-logo.pdf to project or comment out)
+\titlegraphic{
+  \begin{minipage}{6cm}
+    \vspace{-1.5cm}
+    \includegraphics[height=4.2cm]{bracu_logo_12-0-2022.png}
+  \end{minipage}
+}
+
+% ---------- Document ----------
+\begin{document}
+\definecolor{backgroundcolor}{RGB}{255,255,255}
+\colorlet{backgroundcolor}{white}
+\setbackgroundcolor{backgroundcolor}
+
+\maketitle
+
+% Use a three-column layout by combining blocks and multicol where needed.
+% Blocks are fast and render cleanly.
+
+% -------- Left column --------
+\begin{columns}
+  \column{0.32}
+    \block{Abstract}{
+      
+      This study leverages advanced AI models to predict ICU admission in cancer patients recovering from COVID-19. By combining image-based deep learning (DenseNet, ResNet, ViT) with clinical data classifiers (KNN, SVM, Random Forest), we aim to provide fast, accurate risk assessment and support clinical decision-making.
+    }
+
+    \block{Introduction}{
+      \begin{itemize}
+        \item Motivation: Cancer patients face severe long-term complications after COVID-19, and timely, data-driven risk prediction is critical.
+        \item Key question: How can AI and machine learning identify high-risk post-COVID cancer patients to guide early intervention?
+        \item Approach: 
+            \begin{itemize} Apply ML algorithms (KNN, SVM, Random Forest) and DL models (DenseNet, ResNet, ViT) to clinical and imaging data.\\
+            
+                \item Develop personalized treatment strategies based on model-driven insights to support clinicians in decision-making
+            \end{itemize}
+      \end{itemize}
+    }
+
+    \block{Key Results}{
+      \begin{itemize}
+        \item \textbf{Result 1: DenseNet Perform 0.833 of accuracy.} 
+        \item KNN, Random Forest and SVM perform with highest accuracy
+        \item Result 3: Naive Bayes was one of the worst in result
+      \end{itemize}
+    }
+
+
+% -------- Middle column --------
+\column{0.32}
+\block{Methods}{
+  \begin{multicols}{1}
+    \textbf{Pipeline:}
+    \begin{itemize}
+      \item Collection of paired chest X-rays and clinical data (comorbidities, therapy, age) from TCIA and other public repositories.
+      \item Pre-processing of structured (cleaning, encoding) and imaging data (resizing, normalization, DICOM→JPEG).
+      \item Separate modeling of clinical data (SVM, KNN, Logistic Regression, Random Forest) and imaging data (DenseNet, ResNet, MobileNet, ViT, MedCLIP).
+      \item Multimodal feature fusion using MedGemma for combined reasoning and report generation.
+      \item Evaluation using accuracy, precision, recall, F1-score, AUC; interpretation with GradCAM and feature-importance visualization.
+    \end{itemize}
+    \vspace{4pt}
+    \textbf{Dataset:}
+    \begin{itemize}
+      \item Source: The Cancer Imaging Archive (TCIA)
+      \item Type: Paired chest X-rays + structured clinical data
+      \item Size: Public, de-identified patient-level datasets
+      \item Ethics: Anonymized, reproducible, consistent patient IDs
+    \end{itemize}
+    \vspace{4pt}
+    \textbf{Model/Experiment:}
+    \begin{itemize}
+      \item Imaging: Deep CNNs (DenseNet, ResNet, MobileNet, ViT) and CLIP embeddings (MedCLIP)
+      \item Clinical: Classical ML models (SVM, KNN, Logistic Regression, Random Forest)
+      \item Fusion: Feature concatenation → meta-classifier (MedGemma)
+      \item Interpretation: GradCAM, heatmaps for visual evidence
+    \end{itemize}
+  \end{multicols}
+}
+
+
+\block{Visual}{
+  \centering
+  \includegraphics[width=0.9\linewidth]{KNN_test_roc.png}
+  \captionof{figure: }{KNN ROC Curve}
+  \label{fig:knn_roc}
+    \centering
+  \includegraphics[width=0.9\linewidth]{confusion_KNN.png}
+  \captionof{figure: }{Confusion MAttrix -KNN}
+  \label{fig:Confusion MAttrix -KNN}
+}
+
+% -------- Right column --------
+\column{0.32}
+\block{Interpretation \& Implications}{
+  \begin{multicols}{1}
+    \textbf{Interpretation:}
+    \begin{itemize}
+      \item Classical ML models (KNN, SVM, RF) achieved near-perfect accuracy due to structured, balanced clinical data.
+      \item DenseNet outperformed other deep models (Acc = 0.83), proving efficient architectures excel with limited data.
+      \item Small yet well-prepared datasets can yield strong predictive power without extreme complexity.
+      \item Multimodal fusion enhanced interpretability—GradCAM visualizations revealed clinically relevant lung regions.
+    \end{itemize}
+    \vspace{4pt}
+    \textbf{Limitations:}
+    \begin{itemize}
+      \item Small dataset size → risk of overfitting and limited generalization.
+      \item Static imaging only; no longitudinal vitals or temporal clinical data.
+      \item Interpretability tools (GradCAM, SHAP) need expert radiologist validation.
+    \end{itemize}
+    \vspace{4pt}
+    \textbf{Applications:}
+    \begin{itemize}
+      \item Lightweight ML models suitable for deployment in low-resource hospitals.
+      \item Radiograph-based AI aids early ICU triage and post-COVID complication monitoring.
+      \item Explainable AI supports clinician trust by linking predictions with visual evidence.
+      \item Foundation for scalable, multimodal clinical decision-support systems.
+    \end{itemize}
+  \end{multicols}
+}
+
+
+
+
+\block{Reference}{
+  \textbf{Dataset Reference:}\\
+  Saltz, J., Saltz, M., Prasanna, P., Moffitt, R., Hajagos, J., Bremer, E., Balsamo, J., \& Kurc, T. (2021). \textit{Stony Brook University COVID-19 Positive Cases [Data set]}. The Cancer Imaging Archive (TCIA). \\
+  \url{https://doi.org/10.7937/TCIA.BBAG-2923}
+}
+
+
+\end{columns}
+
+% Footnote references (manual, lightweight)
+\vspace{2em}
+\begin{center}
+  \footnotesize
+  \textbf{References (select)}: Author A. Title. Journal Year; Author B. Title. Proceedings Year.
+\end{center}
+
+\end{document}
